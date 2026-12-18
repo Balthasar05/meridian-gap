@@ -1,15 +1,16 @@
 import { useState } from 'react';
-import { X, ShieldCheck, Sparkles, Github } from 'lucide-react';
-import { UserSettings } from '../types/analysis';
+import { X } from 'lucide-react';
+import { Language, UserSettings } from '../types/analysis';
 
 interface SettingsModalProps {
   open: boolean;
+  lang: Language;
   settings: UserSettings;
   onSave: (next: UserSettings) => void;
   onClose: () => void;
 }
 
-export function SettingsModal({ open, settings, onSave, onClose }: SettingsModalProps) {
+export function SettingsModal({ open, lang, settings, onSave, onClose }: SettingsModalProps) {
   const [geminiApiKey, setGeminiApiKey] = useState(settings.geminiApiKey);
   const [githubToken, setGithubToken] = useState(settings.githubToken);
 
@@ -17,79 +18,63 @@ export function SettingsModal({ open, settings, onSave, onClose }: SettingsModal
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="settings-modal-title"
+      aria-labelledby="settings-title"
     >
-      <div className="w-full max-w-lg rounded-3xl p-6 sm:p-7 m3-card-lowest shadow-none">
-        <div className="flex items-start justify-between gap-4 mb-5">
-          <div>
-            <p className="text-xs font-mono-tabular uppercase tracking-wider text-[var(--md-sys-color-primary)] mb-1">
-              Bring Your Own Key (Optional)
-            </p>
-            <h2 id="settings-modal-title" className="text-xl font-bold">
-              API Keys & Deep Synthesis
-            </h2>
-          </div>
+      <div className="w-full max-w-md rounded-xl p-6 bg-[var(--bg)] border border-[var(--border)]">
+        <div className="flex items-center justify-between mb-5">
+          <h2 id="settings-title" className="text-base font-semibold">
+            {lang === 'id' ? 'Kunci API (opsional)' : 'API keys (optional)'}
+          </h2>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close modal"
-            className="w-9 h-9 rounded-full m3-card-low flex items-center justify-center cursor-pointer"
+            aria-label="Close"
+            className="w-8 h-8 flex items-center justify-center btn-ghost cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="rounded-2xl p-3.5 mb-5 bg-[var(--md-sys-color-tertiary-container)] text-[var(--md-sys-color-on-tertiary-container)] text-xs flex items-start gap-2.5">
-          <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
-          <span>
-            Meridian runs 100% client-side. Keys are stored strictly in your browser&apos;s{' '}
-            <code className="font-mono-tabular">localStorage</code> and never sent to any Meridian backend. Live
-            analysis works out-of-the-box even without keys.
-          </span>
-        </div>
-
         <div className="space-y-4">
           <div>
-            <label className="flex items-center gap-1.5 text-sm font-semibold mb-1.5" htmlFor="gemini-key-input">
-              <Sparkles className="w-4 h-4 text-[var(--md-sys-color-primary)]" />
-              Google Gemini API Key (<code className="font-mono-tabular text-xs">gemini-4-hydrogen</code>)
+            <label htmlFor="gemini-key" className="block text-xs font-medium text-[var(--ink-muted)] mb-1.5">
+              Gemini API key (gemini-4-hydrogen)
             </label>
             <input
-              id="gemini-key-input"
+              id="gemini-key"
               type="password"
               value={geminiApiKey}
               onChange={(e) => setGeminiApiKey(e.target.value)}
               placeholder="AIza..."
-              className="w-full h-11 px-4 rounded-xl text-sm font-mono-tabular m3-card-low focus:outline-none focus:border-[var(--md-sys-color-primary)]"
+              className="w-full h-10 px-3 rounded-lg text-sm num border border-[var(--border)] bg-[var(--surface)] focus:outline-none focus:border-[var(--accent)]"
             />
-            <p className="text-xs text-[var(--md-sys-color-on-surface-variant)] mt-1">
-              Upgrades concept blueprints with live Gemini 4 Hydrogen structured synthesis over real fetched citations.
-            </p>
           </div>
 
           <div>
-            <label className="flex items-center gap-1.5 text-sm font-semibold mb-1.5" htmlFor="github-token-input">
-              <Github className="w-4 h-4" />
-              GitHub Personal Access Token (Optional)
+            <label htmlFor="gh-token" className="block text-xs font-medium text-[var(--ink-muted)] mb-1.5">
+              GitHub token
             </label>
             <input
-              id="github-token-input"
+              id="gh-token"
               type="password"
               value={githubToken}
               onChange={(e) => setGithubToken(e.target.value)}
-              placeholder="ghp_... or github_pat_..."
-              className="w-full h-11 px-4 rounded-xl text-sm font-mono-tabular m3-card-low focus:outline-none focus:border-[var(--md-sys-color-primary)]"
+              placeholder="ghp_..."
+              className="w-full h-10 px-3 rounded-lg text-sm num border border-[var(--border)] bg-[var(--surface)] focus:outline-none focus:border-[var(--accent)]"
             />
-            <p className="text-xs text-[var(--md-sys-color-on-surface-variant)] mt-1">
-              Lifts GitHub&apos;s unauthenticated search rate limit (10 req/min) up to 30 req/min &amp; 5,000 req/hr.
-            </p>
           </div>
+
+          <p className="text-xs text-[var(--ink-subtle)]">
+            {lang === 'id'
+              ? 'Disimpan hanya di localStorage browser Anda.'
+              : 'Stored locally in your browser only.'}
+          </p>
         </div>
 
-        <div className="flex items-center justify-between gap-3 mt-7 pt-4 border-t border-[var(--md-sys-color-outline-variant)]">
+        <div className="flex items-center justify-between mt-6 pt-4 border-t border-[var(--border)]">
           <button
             type="button"
             onClick={() => {
@@ -98,18 +83,13 @@ export function SettingsModal({ open, settings, onSave, onClose }: SettingsModal
               onSave({ geminiApiKey: '', githubToken: '' });
               onClose();
             }}
-            className="px-4 py-2 rounded-full text-xs font-medium text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-error)] cursor-pointer"
+            className="text-xs text-[var(--ink-muted)] hover:text-[var(--danger)] cursor-pointer"
           >
-            Clear Saved Keys
+            {lang === 'id' ? 'Hapus' : 'Clear'}
           </button>
-
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 rounded-full text-sm font-medium m3-card-low cursor-pointer"
-            >
-              Cancel
+            <button type="button" onClick={onClose} className="h-9 px-4 text-sm btn-outline cursor-pointer">
+              {lang === 'id' ? 'Batal' : 'Cancel'}
             </button>
             <button
               type="button"
@@ -117,9 +97,9 @@ export function SettingsModal({ open, settings, onSave, onClose }: SettingsModal
                 onSave({ geminiApiKey: geminiApiKey.trim(), githubToken: githubToken.trim() });
                 onClose();
               }}
-              className="px-5 py-2 rounded-full text-sm font-semibold bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)] cursor-pointer"
+              className="h-9 px-4 text-sm btn-primary cursor-pointer"
             >
-              Save Settings
+              {lang === 'id' ? 'Simpan' : 'Save'}
             </button>
           </div>
         </div>

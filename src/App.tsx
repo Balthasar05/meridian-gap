@@ -77,7 +77,7 @@ export default function App() {
       const raw = localStorage.getItem(STORAGE_SETTINGS_KEY);
       if (raw) return JSON.parse(raw) as UserSettings;
     } catch {
-      // ignore storage errors
+      // ignore
     }
     return { geminiApiKey: '', githubToken: '' };
   });
@@ -114,17 +114,20 @@ export default function App() {
     localStorage.setItem(STORAGE_PORTFOLIO_KEY, JSON.stringify(portfolio));
   }, [portfolio]);
 
-  const navigate = useCallback((nextRoute: AppRoute, query?: string) => {
-    setRoute(nextRoute);
-    if (nextRoute === 'landing') window.location.hash = '#/';
-    else if (nextRoute === 'portfolio') window.location.hash = '#/portfolio';
-    else if (nextRoute === 'methodology') window.location.hash = '#/methodology';
-    else if (nextRoute === 'workbench') {
-      const q = query ?? currentQuery;
-      window.location.hash = `#/app?q=${encodeURIComponent(q)}`;
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [currentQuery]);
+  const navigate = useCallback(
+    (nextRoute: AppRoute, query?: string) => {
+      setRoute(nextRoute);
+      if (nextRoute === 'landing') window.location.hash = '#/';
+      else if (nextRoute === 'portfolio') window.location.hash = '#/portfolio';
+      else if (nextRoute === 'methodology') window.location.hash = '#/methodology';
+      else if (nextRoute === 'workbench') {
+        const q = query ?? currentQuery;
+        window.location.hash = `#/app?q=${encodeURIComponent(q)}`;
+      }
+      window.scrollTo({ top: 0 });
+    },
+    [currentQuery]
+  );
 
   const runLiveAnalysis = useCallback(
     async (rawQuery: string) => {
@@ -176,7 +179,6 @@ export default function App() {
     [settings.geminiApiKey, settings.githubToken, weights]
   );
 
-  // Recalculate ODI & deterministic concepts immediately when weight sliders move
   const handleWeightsChange = useCallback((nextWeights: ScoringWeights) => {
     setWeights(nextWeights);
     setAnalysis((prev) => {
@@ -190,7 +192,6 @@ export default function App() {
     });
   }, []);
 
-  // Support direct link to #/app?q=...
   useEffect(() => {
     const parsed = parseHash();
     if (parsed.route === 'workbench' && parsed.query && !analysis && !loading) {
@@ -248,14 +249,9 @@ export default function App() {
     });
   };
 
-  const handleDownloadSampleDossier = () => {
-    const sampleMd = exportPortfolioMarkdown(BENCHMARK_PORTFOLIO_ITEMS);
-    downloadTextFile('meridian-sample-2026-dossier.md', sampleMd);
-  };
-
   return (
     <ErrorBoundary>
-      <div className="min-h-screen flex flex-col m3-surface">
+      <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)]">
         <Navbar
           route={route}
           onNavigate={(r) => {
@@ -272,10 +268,6 @@ export default function App() {
           portfolioCount={portfolio.length}
           hasGeminiKey={settings.geminiApiKey.trim().length > 10}
           onOpenSettings={() => setSettingsOpen(true)}
-          onQuickAnalyze={() => {
-            if (analysis) navigate('workbench');
-            else void runLiveAnalysis(currentQuery);
-          }}
         />
 
         <div className="flex-1">
@@ -283,7 +275,9 @@ export default function App() {
             <LandingPage
               lang={lang}
               onLaunchAnalysis={(q) => void runLiveAnalysis(q)}
-              onDownloadSampleDossier={handleDownloadSampleDossier}
+              onDownloadSampleDossier={() =>
+                downloadTextFile('meridian-sample-dossier.md', exportPortfolioMarkdown(BENCHMARK_PORTFOLIO_ITEMS))
+              }
             />
           )}
 
@@ -316,25 +310,24 @@ export default function App() {
               onRemove={(id) => setPortfolio((prev) => prev.filter((p) => p.id !== id))}
               onResetBenchmarks={() => setPortfolio(BENCHMARK_PORTFOLIO_ITEMS)}
               onExportReport={() =>
-                downloadTextFile('meridian-portfolio-report.md', exportPortfolioMarkdown(portfolio))
+                downloadTextFile('meridian-portfolio.md', exportPortfolioMarkdown(portfolio))
               }
             />
           )}
 
-          {route === 'methodology' && <MethodologyView />}
+          {route === 'methodology' && <MethodologyView lang={lang} />}
         </div>
 
-        <footer className="border-t border-[var(--md-sys-color-outline-variant)] py-6 text-xs text-[var(--md-sys-color-on-surface-variant)]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2">
-            <span>
-              Meridian · Live Evidence Triangulation across OpenAlex, GitHub &amp; Hacker News · Material Design 3
-            </span>
-            <span className="font-mono-tabular">Ulwick ODI Engine · Zero Server · Client-Side Privacy</span>
+        <footer className="border-t border-[var(--border)] py-5 text-xs text-[var(--ink-subtle)]">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+            <span>Meridian</span>
+            <span>OpenAlex, GitHub, Hacker News</span>
           </div>
         </footer>
 
         <SettingsModal
           open={settingsOpen}
+          lang={lang}
           settings={settings}
           onSave={(next) => {
             setSettings(next);

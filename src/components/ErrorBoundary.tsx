@@ -12,28 +12,25 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
   }
 
   static getDerivedStateFromError(error: Error): State {
-    return { hasError: true, message: error.message || 'Unexpected application error' };
+    return { hasError: true, message: error.message || 'Unexpected error' };
   }
 
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center p-6 m3-surface">
-          <div className="max-w-lg w-full rounded-3xl p-8 m3-card-low">
-            <p className="text-xs font-mono-tabular uppercase tracking-wider text-[var(--md-sys-color-error)] mb-2">
-              Recovery Mode
-            </p>
-            <h1 className="text-xl font-bold mb-2">Something interrupted rendering</h1>
-            <p className="text-sm text-[var(--md-sys-color-on-surface-variant)] mb-6">{this.state.message}</p>
+        <div className="min-h-screen flex items-center justify-center p-6 bg-[var(--bg)] text-[var(--ink)]">
+          <div className="max-w-md w-full rounded-xl p-6 border border-[var(--border)] bg-[var(--surface)]">
+            <h1 className="text-lg font-semibold mb-2">Something went wrong</h1>
+            <p className="text-sm text-[var(--ink-muted)] mb-5">{this.state.message}</p>
             <button
               type="button"
               onClick={() => {
                 this.setState({ hasError: false, message: '' });
                 window.location.hash = '#/';
               }}
-              className="rounded-full px-5 py-2.5 text-sm font-semibold bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)] cursor-pointer"
+              className="h-9 px-4 text-sm btn-primary cursor-pointer"
             >
-              Reset to Overview
+              Back to Overview
             </button>
           </div>
         </div>

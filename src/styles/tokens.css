@@ -1,82 +1,62 @@
 :root {
-  /* M3 Primary & Accent Roles (Light) */
-  --md-sys-color-primary: #1a56db;
-  --md-sys-color-on-primary: #ffffff;
-  --md-sys-color-primary-container: #e8f0fe;
-  --md-sys-color-on-primary-container: #0e3282;
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --surface-hover: #f0f2f5;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
 
-  /* M3 Tertiary / Opportunity Roles */
-  --md-sys-color-tertiary: #0d7a5f;
-  --md-sys-color-on-tertiary: #ffffff;
-  --md-sys-color-tertiary-container: #d7f5ea;
-  --md-sys-color-on-tertiary-container: #064434;
+  --ink: #14171c;
+  --ink-muted: #5b6270;
+  --ink-subtle: #7e8694;
 
-  /* M3 Semantic Warning & Error */
-  --md-sys-color-warning: #b45309;
-  --md-sys-color-warning-container: #fef3c7;
-  --md-sys-color-on-warning-container: #78350f;
-  --md-sys-color-error: #b91c1c;
-  --md-sys-color-error-container: #fee2e2;
-  --md-sys-color-on-error-container: #7f1d1d;
+  --accent: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --on-accent: #ffffff;
 
-  /* M3 Tonal Surface Hierarchy */
-  --md-sys-color-surface: #fafbfd;
-  --md-sys-color-surface-container-lowest: #ffffff;
-  --md-sys-color-surface-container-low: #f3f6fa;
-  --md-sys-color-surface-container: #ebf0f7;
-  --md-sys-color-surface-container-high: #e2e8f2;
-  --md-sys-color-on-surface: #111827;
-  --md-sys-color-on-surface-variant: #4b5565;
+  --opportunity: #0f766e;
+  --opportunity-soft: #ecfdf5;
 
-  /* Outlines */
-  --md-sys-color-outline: #7c8798;
-  --md-sys-color-outline-variant: #dce3ee;
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
 
-  /* Chart Tokens */
-  --chart-grid: #e2e8f2;
-  --chart-research: #1a56db;
-  --chart-demand: #0d7a5f;
-  --chart-whitespace-fill: rgba(13, 122, 95, 0.08);
-  --chart-whitespace-stroke: rgba(13, 122, 95, 0.35);
+  --danger: #b91c1c;
 
-  /* Typography */
+  --chart-grid: #eceef2;
+  --chart-research: #1d4ed8;
+  --chart-demand: #0f766e;
+  --chart-zone-fill: rgba(15, 118, 110, 0.06);
+  --chart-zone-stroke: rgba(15, 118, 110, 0.28);
+
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-serif: 'Newsreader', Georgia, serif;
   --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
 [data-theme='dark'] {
-  --md-sys-color-primary: #7ba8ff;
-  --md-sys-color-on-primary: #06215c;
-  --md-sys-color-primary-container: #173473;
-  --md-sys-color-on-primary-container: #d8e4ff;
+  --bg: #0d0f12;
+  --surface: #15181e;
+  --surface-hover: #1c2028;
+  --border: #252a34;
+  --border-strong: #323946;
 
-  --md-sys-color-tertiary: #34d399;
-  --md-sys-color-on-tertiary: #022c22;
-  --md-sys-color-tertiary-container: #0c3d2f;
-  --md-sys-color-on-tertiary-container: #a7f3d0;
+  --ink: #f3f4f6;
+  --ink-muted: #9aa2b1;
+  --ink-subtle: #707887;
 
-  --md-sys-color-warning: #fbbf24;
-  --md-sys-color-warning-container: #452806;
-  --md-sys-color-on-warning-container: #fde68a;
-  --md-sys-color-error: #f87171;
-  --md-sys-color-error-container: #4c1111;
-  --md-sys-color-on-error-container: #fecaca;
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.12);
+  --on-accent: #0b1120;
 
-  --md-sys-color-surface: #0e1218;
-  --md-sys-color-surface-container-lowest: #090c10;
-  --md-sys-color-surface-container-low: #151b24;
-  --md-sys-color-surface-container: #1c2430;
-  --md-sys-color-surface-container-high: #242e3d;
-  --md-sys-color-on-surface: #f1f5f9;
-  --md-sys-color-on-surface-variant: #9ca8ba;
+  --opportunity: #34d399;
+  --opportunity-soft: rgba(52, 211, 153, 0.12);
 
-  --md-sys-color-outline: #64748b;
-  --md-sys-color-outline-variant: #273244;
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.12);
 
-  --chart-grid: #273244;
-  --chart-research: #7ba8ff;
+  --danger: #f87171;
+
+  --chart-grid: #222732;
+  --chart-research: #60a5fa;
   --chart-demand: #34d399;
-  --chart-whitespace-fill: rgba(52, 211, 153, 0.1);
-  --chart-whitespace-stroke: rgba(52, 211, 153, 0.4);
+  --chart-zone-fill: rgba(52, 211, 153, 0.08);
+  --chart-zone-stroke: rgba(52, 211, 153, 0.35);
 }

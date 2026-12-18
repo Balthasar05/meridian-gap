@@ -1,4 +1,4 @@
-import { KeyRound, Moon, Sun, ArrowUpRight } from 'lucide-react';
+import { KeyRound, Moon, Sun } from 'lucide-react';
 import { AppRoute, Language, ThemeMode } from '../types/analysis';
 import { COPY } from '../data/i18n';
 
@@ -12,7 +12,6 @@ interface NavbarProps {
   portfolioCount: number;
   hasGeminiKey: boolean;
   onOpenSettings: () => void;
-  onQuickAnalyze: () => void;
 }
 
 export function Navbar({
@@ -25,116 +24,90 @@ export function Navbar({
   portfolioCount,
   hasGeminiKey,
   onOpenSettings,
-  onQuickAnalyze,
 }: NavbarProps) {
   const t = COPY[lang].nav;
 
-  const navItems: { id: AppRoute; label: string; badge?: number }[] = [
+  const navItems: { id: AppRoute; label: string; count?: number }[] = [
     { id: 'landing', label: t.overview },
     { id: 'workbench', label: t.workbench },
-    { id: 'portfolio', label: t.portfolio, badge: portfolioCount },
-    { id: 'methodology', label: t.methodology },
+    { id: 'portfolio', label: t.portfolio, count: portfolioCount },
+    { id: 'methodology', label: t.method },
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-[var(--md-sys-color-surface)] border-[var(--md-sys-color-outline-variant)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={() => onNavigate('landing')}
-          className="flex items-center gap-2.5 text-left cursor-pointer m3-focus-ring rounded-lg pr-2"
-        >
-          <span
-            aria-hidden="true"
-            className="w-9 h-9 rounded-xl flex items-center justify-center bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)] shrink-0"
+    <header className="sticky top-0 z-40 border-b bg-[var(--bg)] border-[var(--border)]">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-6 min-w-0">
+          <button
+            type="button"
+            onClick={() => onNavigate('landing')}
+            className="flex items-center gap-2 cursor-pointer focus-ring rounded shrink-0"
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="12" r="7.5" stroke="currentColor" strokeWidth="1.8" />
-              <path d="M12 2.5v19M2.5 12h19" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-              <circle cx="15.5" cy="8.5" r="2.2" fill="#34D399" />
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect width="24" height="24" rx="5" fill="var(--ink)" />
+              <circle cx="12" cy="12" r="5.5" stroke="var(--bg)" strokeWidth="1.6" />
+              <circle cx="14.5" cy="9.5" r="1.8" fill="var(--opportunity)" />
             </svg>
-          </span>
-          <span className="flex flex-col leading-none">
-            <span className="font-bold text-base tracking-tight">Meridian</span>
-            <span className="text-[11px] font-mono-tabular text-[var(--md-sys-color-on-surface-variant)] hidden sm:block">
-              ODI GAP ENGINE
-            </span>
-          </span>
-        </button>
+            <span className="font-semibold text-[15px] tracking-tight text-[var(--ink)]">Meridian</span>
+          </button>
 
-        <nav className="hidden md:flex items-center gap-1 p-1 rounded-full m3-card-low">
-          {navItems.map((item) => {
-            const active = route === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onNavigate(item.id)}
-                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
-                  active
-                    ? 'bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] font-semibold'
-                    : 'text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]'
-                }`}
-              >
-                <span>{item.label}</span>
-                {typeof item.badge === 'number' && item.badge > 0 && (
-                  <span className="px-1.5 py-0.5 text-[11px] rounded-full font-mono-tabular bg-[var(--md-sys-color-surface-container-lowest)] border border-[var(--md-sys-color-outline-variant)]">
-                    {item.badge}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </nav>
+          <nav className="hidden sm:flex items-center gap-5 h-14">
+            {navItems.map((item) => {
+              const active = route === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onNavigate(item.id)}
+                  className={`h-full relative flex items-center gap-1.5 text-sm cursor-pointer transition-colors whitespace-nowrap ${
+                    active ? 'text-[var(--ink)] font-medium' : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {typeof item.count === 'number' && item.count > 0 && (
+                    <span className="num text-[11px] text-[var(--ink-subtle)]">{item.count}</span>
+                  )}
+                  {active && <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[var(--ink)]" />}
+                </button>
+              );
+            })}
+          </nav>
+        </div>
 
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="flex items-center gap-1 shrink-0">
           <button
             type="button"
             onClick={onToggleLang}
-            title="Switch language (EN / ID)"
-            className="h-9 px-2.5 sm:px-3 rounded-full text-xs font-mono-tabular font-semibold m3-card-low hover:bg-[var(--md-sys-color-surface-container)] transition-colors cursor-pointer shrink-0"
+            title="Switch language"
+            className="h-8 px-2.5 text-xs font-medium btn-ghost cursor-pointer num"
           >
             {lang.toUpperCase()}
           </button>
-
           <button
             type="button"
             onClick={onToggleTheme}
-            aria-label="Toggle color theme"
-            className="w-9 h-9 rounded-full flex items-center justify-center m3-card-low hover:bg-[var(--md-sys-color-surface-container)] transition-colors cursor-pointer shrink-0"
+            aria-label="Toggle theme"
+            className="w-8 h-8 flex items-center justify-center btn-ghost cursor-pointer"
           >
             {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
           </button>
-
           <button
             type="button"
             onClick={onOpenSettings}
-            title={t.apiKeys}
-            className="h-9 px-2.5 sm:px-3 rounded-full flex items-center gap-1.5 text-xs font-medium m3-card-low hover:bg-[var(--md-sys-color-surface-container)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            aria-label="API keys"
+            title="API keys"
+            className="w-8 h-8 flex items-center justify-center btn-ghost cursor-pointer relative"
           >
-            <KeyRound className="w-3.5 h-3.5 shrink-0" />
-            <span className="hidden sm:inline">{t.apiKeys}</span>
-            <span
-              className={`w-2 h-2 rounded-full shrink-0 ${
-                hasGeminiKey ? 'bg-[var(--md-sys-color-tertiary)]' : 'bg-[var(--md-sys-color-outline)]'
-              }`}
-            />
-          </button>
-
-          <button
-            type="button"
-            onClick={onQuickAnalyze}
-            className="h-9 px-3 sm:px-4 rounded-full text-xs sm:text-sm font-semibold bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)] hover:opacity-95 transition-opacity cursor-pointer flex items-center gap-1 whitespace-nowrap shrink-0"
-          >
-            <span className="sm:hidden">{lang === 'id' ? 'Analisis' : 'Analyze'}</span>
-            <span className="hidden sm:inline">{t.analyzeCta}</span>
-            <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+            <KeyRound className="w-4 h-4" />
+            {hasGeminiKey && (
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--opportunity)] absolute top-1.5 right-1.5" />
+            )}
           </button>
         </div>
       </div>
 
-      {/* Mobile navigation strip */}
-      <div className="flex md:hidden border-t border-[var(--md-sys-color-outline-variant)] px-3 py-2 gap-1 overflow-x-auto">
+      {/* Compact mobile nav */}
+      <nav className="flex sm:hidden border-t border-[var(--border)] px-4 gap-5 overflow-x-auto h-10">
         {navItems.map((item) => {
           const active = route === item.id;
           return (
@@ -142,18 +115,19 @@ export function Navbar({
               key={item.id}
               type="button"
               onClick={() => onNavigate(item.id)}
-              className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap cursor-pointer ${
-                active
-                  ? 'bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] font-semibold'
-                  : 'text-[var(--md-sys-color-on-surface-variant)]'
+              className={`h-full relative text-xs whitespace-nowrap flex items-center gap-1 cursor-pointer ${
+                active ? 'text-[var(--ink)] font-semibold' : 'text-[var(--ink-muted)]'
               }`}
             >
-              {item.label}
-              {typeof item.badge === 'number' && item.badge > 0 ? ` (${item.badge})` : ''}
+              <span>{item.label}</span>
+              {typeof item.count === 'number' && item.count > 0 && (
+                <span className="num text-[11px] text-[var(--ink-subtle)]">{item.count}</span>
+              )}
+              {active && <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[var(--ink)]" />}
             </button>
           );
         })}
-      </div>
+      </nav>
     </header>
   );
 }
