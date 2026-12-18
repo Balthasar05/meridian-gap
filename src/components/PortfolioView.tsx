@@ -151,7 +151,7 @@ export function PortfolioView({
                         className="h-8 px-2.5 text-xs font-medium btn-outline cursor-pointer inline-flex items-center gap-1"
                       >
                         <Play className="w-3 h-3" />
-                        <span>{t.rerun}</span>
+                        <span className="hidden sm:inline">{t.rerun}</span>
                       </button>
                       <button
                         type="button"
